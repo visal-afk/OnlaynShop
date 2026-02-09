@@ -17,6 +17,7 @@ public class BaseRepo<T> : IBaseRepo<T> where T : BaseEntity
     public void Add(T entity)
     {
         _context.Add(entity);
+        entity.CreatedDate = DateTime.Now;
     }
 
     public void Delete(int id)

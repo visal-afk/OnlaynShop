@@ -1,5 +1,5 @@
 ﻿using OnlaynShop.Aplication.Abstract;
-using OnlaynShop.DAL.UOW;
+using OnlaynShop.DAL.UOW.Abstract;
 using OnlaynShop.Domain.Enteties;
 
 namespace OnlaynShop.Aplication.Concrete;
