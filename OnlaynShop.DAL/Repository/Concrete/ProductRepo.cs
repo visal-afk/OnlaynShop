@@ -1,4 +1,5 @@
-﻿using OnlaynShop.DAL.Context;
+﻿using Microsoft.EntityFrameworkCore;
+using OnlaynShop.DAL.Context;
 using OnlaynShop.DAL.Repository.Abstract;
 using OnlaynShop.Domain.Enteties;
 
@@ -10,4 +11,8 @@ public class ProductRepo: BaseRepo<Product>, IProductRepo
     {
     }
 
+    public IEnumerable<Product> GetAllWithCategory()
+    {
+        return _context.Products.Include(p => p.Category).ToList();
+    }
 }

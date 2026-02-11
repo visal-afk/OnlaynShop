@@ -1,4 +1,5 @@
 ﻿using OnlaynShop.Aplication.Abstract;
+using OnlaynShop.DAL.UOW.Abstract;
 using OnlaynShop.DAL.UOW.Concrete;
 using OnlaynShop.Domain.Enteties;
 
@@ -6,8 +7,8 @@ namespace OnlaynShop.Aplication.Concrete;
 
 public class ProductService : IBaseService<Product>
 {
-    protected UnitOfWork _unitOfWork;
-    public ProductService(UnitOfWork unitOfWork)
+    protected IUnitOfWork _unitOfWork;
+    public ProductService(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
     }
@@ -26,6 +27,10 @@ public class ProductService : IBaseService<Product>
     public IEnumerable<Product> GetAll()
     {
         return _unitOfWork.ProductRepo.GetAll();
+    }
+    public IEnumerable<Product> GetAllWithCategory()
+    {
+        return _unitOfWork.ProductRepo.GetAllWithCategory();
     }
 
     public Product GetById(int id)

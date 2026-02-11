@@ -12,7 +12,7 @@ using OnlaynShop.DAL.Context;
 namespace OnlaynShop.DAL.Migrations
 {
     [DbContext(typeof(OnlaynShopDbContext))]
-    [Migration("20260209173132_mig2")]
+    [Migration("20260211171051_mig2")]
     partial class mig2
     {
         /// <inheritdoc />

@@ -2,11 +2,10 @@
 
 public class Order : BaseEntity
 {
-    public DateTime OrderDate { get; set; }
+    public DateTime OrderDate { get; set; } = DateTime.Now;
     public int UserId { get; set; }
     public User User { get; set; }
     public decimal TotalPrice { get; set; }
-    public IEnumerable<Product> Products { get; set; }
-
-
+    public ICollection<Product> Products { get; set; }
+    
 }

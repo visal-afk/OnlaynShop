@@ -27,6 +27,11 @@ public class OrderService : IBaseService<Order>
     { 
         return _unitOfWork.OrderRepo.GetAll();
     }
+    public IEnumerable<Order> GetAllWithProductAndCategory()
+    {
+        return _unitOfWork.OrderRepo.GetAllWithProductAndCategory();
+    }
+
 
     public Order GetById(int id)
     {
